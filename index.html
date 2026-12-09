@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#0e0f12"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f5f3ee"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <!-- Primary SEO Meta -->
+    <title>Laya App — Feel the Rhythm | Open-Source Android Music Player</title>
+    <meta
+      name="description"
+      content="Laya is an open-source Android music player app built with Kotlin, Jetpack Compose, and Media3. Stream via InnerTube, play local FLAC & SMB/WebDAV libraries, refresh songs by mood, read word-synced Laya Lyrics, and customize Liquid Glass UI."
+    />
+    <meta
+      name="keywords"
+      content="Laya app, Laya music player, Laya APK download, open source Android music player, Liquid Glass UI music app, Kotlin Jetpack Compose music player, Media3 Android audio player, Laya Lyrics word synced, mood based song suggestions, InnerTube music app, FLAC SMB WebDAV music player, Automix DJ crossfade, Spotify Apple Music playlist import, GPL-3.0 music app"
+    />
+    <meta name="author" content="Laya Project" />
+    <meta name="application-name" content="Laya" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://laya-music.pages.dev/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://laya-music.pages.dev/" />
+    <meta property="og:site_name" content="Laya — Feel the Rhythm" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Laya App — Feel the Rhythm | Open-Source Android Music Player"
+    />
+    <meta
+      property="og:description"
+      content="Calm, ad-free open-source Android music app uniting InnerTube discovery, lossless FLAC / SMB & WebDAV storage, mood-based feed refresh, word-synced Laya Lyrics, and 120 Hz Liquid Glass surfaces."
+    />
+    <meta property="og:image" content="https://laya-music.pages.dev/laya-banner-dark.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Laya App — Open-Source Liquid Glass Music Player for Android"
+    />
+    <meta
+      name="twitter:description"
+      content="Stream, organize local & NAS music, refresh mixes by mood, and enjoy word-synced Laya Lyrics on Android 8.0+."
+    />
+    <meta name="twitter:image" content="https://laya-music.pages.dev/laya-banner-dark.png" />
+
+    <!-- Structured Data (SoftwareApplication) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Laya",
+        "alternateName": "Laya Music Player",
+        "url": "https://laya-music.pages.dev/",
+        "image": "https://laya-music.pages.dev/laya-banner-dark.png",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "MusicApplication",
+        "operatingSystem": "Android 8.0+",
+        "softwareVersion": "2.0.5",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Open-source Android music player app combining InnerTube music discovery, local/SMB/WebDAV FLAC playback, word-by-word Laya Lyrics, mood-driven Home feed refresh, custom EQ, and Liquid Glass 120 Hz UI.",
+        "downloadUrl": "https://github.com/spidertox/Laya-/releases/download/v2.0.5/laya-v2.0.5.apk",
+        "codeRepository": "https://github.com/spidertox/Laya-",
+        "featureList": [
+          "Mood-based Home feed refresh across 9 moods with offline BPM/key fallback",
+          "Word-synced Laya Lyrics with translation support and custom typography",
+          "Media3 playback with custom EQ profiles, Automix, and beat-aligned DJ crossfade",
+          "Local folder library plus SMB and WebDAV network music shares",
+          "Spotify and Apple Music playlist import, Last.fm, ListenBrainz, Discord RPC, Android Auto"
+        ]
+      }
+    </script>
+
+    <link rel="icon" type="image/png" href="./ic_launcher_foreground.png" />
+    <link rel="apple-touch-icon" href="./ic_launcher_foreground.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var t = localStorage.getItem('laya_site_theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

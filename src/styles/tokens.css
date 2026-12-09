@@ -1,0 +1,71 @@
+/* Laya Design Tokens — Derived directly from Laya's GlassTintTokens & Tanpura palette */
+
+:root,
+[data-theme='dark'] {
+  --bg-page: #0c0d11;
+  --bg-elevated: #14161c;
+  --bg-recessed: #08090c;
+  --glass-surface: rgba(23, 23, 27, 0.72);
+  --glass-card: rgba(18, 19, 25, 0.74);
+  --glass-card-hover: rgba(26, 28, 36, 0.84);
+  --glass-rim: rgba(255, 255, 255, 0.11);
+  --glass-rim-strong: rgba(255, 255, 255, 0.2);
+  --glass-specular: rgba(255, 255, 255, 0.22);
+
+  --text-primary: #f4f1ec;
+  --text-secondary: rgba(244, 241, 236, 0.66);
+  --text-tertiary: rgba(244, 241, 236, 0.44);
+
+  --accent-crimson: #f02e65;
+  --accent-saffron: #f58b2b;
+  --accent-tint: rgba(240, 46, 101, 0.14);
+  --btn-primary-bg: #f4f1ec;
+  --btn-primary-fg: #0e1015;
+
+  --shadow-glass: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-phone: 0 36px 80px -16px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme='light'] {
+  --bg-page: #f5f3ee;
+  --bg-elevated: #ffffff;
+  --bg-recessed: #ece8df;
+  --glass-surface: rgba(251, 250, 247, 0.8);
+  --glass-card: rgba(255, 254, 251, 0.78);
+  --glass-card-hover: rgba(255, 255, 255, 0.9);
+  --glass-rim: rgba(17, 22, 34, 0.09);
+  --glass-rim-strong: rgba(17, 22, 34, 0.17);
+  --glass-specular: rgba(255, 255, 255, 0.9);
+
+  --text-primary: #141721;
+  --text-secondary: rgba(20, 23, 33, 0.66);
+  --text-tertiary: rgba(20, 23, 33, 0.45);
+
+  --accent-crimson: #e02359;
+  --accent-saffron: #e6781c;
+  --accent-tint: rgba(224, 35, 89, 0.09);
+  --btn-primary-bg: #141721;
+  --btn-primary-fg: #f5f3ee;
+
+  --shadow-glass: 0 20px 50px rgba(20, 23, 33, 0.09);
+  --shadow-phone: 0 32px 72px -16px rgba(20, 23, 33, 0.22);
+}
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --container-max: 1180px;
+  --gutter: clamp(16px, 4vw, 36px);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
