@@ -152,7 +152,7 @@ export default function InteractivePlayerStage() {
     0
   );
 
-  const stageBg = `linear-gradient(170deg, ${currentTrack.hueA} 0%, #111216 58%, #0b0c10 100%)`;
+  const stageBg = `linear-gradient(170deg, ${currentTrack.hueA} 0%, #071952 56%, #050f33 100%)`;
 
   return (
     <div id="stage" className="phone-stage-wrap">
@@ -276,9 +276,9 @@ export default function InteractivePlayerStage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '5px',
-                      background: 'rgba(0,0,0,0.34)',
-                      border: '1px solid rgba(255,255,255,0.2)',
-                      color: '#fff',
+                      background: 'rgba(6, 18, 56, 0.48)',
+                      border: '1px solid rgba(254, 241, 207, 0.28)',
+                      color: '#FEF1CF',
                       borderRadius: '999px',
                       padding: '4px 10px',
                       fontSize: '0.65rem',
@@ -339,8 +339,8 @@ export default function InteractivePlayerStage() {
                 >
                   <Heart
                     size={19}
-                    fill={likedIds.has(currentTrack.id) ? '#f02e65' : 'none'}
-                    color={likedIds.has(currentTrack.id) ? '#f02e65' : '#f4f1ec'}
+                    fill={likedIds.has(currentTrack.id) ? '#FC3B7F' : 'none'}
+                    color={likedIds.has(currentTrack.id) ? '#FC3B7F' : '#FEF1CF'}
                   />
                 </button>
                 <button

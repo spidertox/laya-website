@@ -58,12 +58,12 @@ export default function RainBackdrop({ theme, rainEnabled }) {
         ctx.beginPath();
         if (isLight) {
           ctx.strokeStyle = d.warm
-            ? `rgba(196, 108, 42, ${d.alpha * 0.72})`
-            : `rgba(42, 52, 74, ${d.alpha * 0.78})`;
+            ? `rgba(0, 50, 168, ${d.alpha * 0.62})`
+            : `rgba(252, 59, 127, ${d.alpha * 0.56})`;
         } else {
           ctx.strokeStyle = d.warm
-            ? `rgba(245, 165, 92, ${d.alpha * 0.95})`
-            : `rgba(220, 228, 240, ${d.alpha})`;
+            ? `rgba(252, 59, 127, ${d.alpha * 0.88})`
+            : `rgba(254, 241, 207, ${d.alpha * 0.82})`;
         }
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(d.x + d.drift * 3, d.y + d.len);

@@ -51,13 +51,13 @@ export default function FeaturesEditorial({ theme, onToggleTheme }) {
                   style={{
                     background:
                       theme === 'dark'
-                        ? `rgba(23, 23, 23, ${glassOpacity / 100})`
-                        : `rgba(251, 251, 251, ${Math.max(0.45, glassOpacity / 100)})`,
-                    color: theme === 'dark' ? '#f4f1ec' : '#111111',
+                        ? `rgba(0, 38, 128, ${Math.min(0.92, glassOpacity / 100 + 0.08)})`
+                        : `rgba(254, 241, 207, ${Math.max(0.58, glassOpacity / 100)})`,
+                    color: theme === 'dark' ? '#FEF1CF' : '#0032A8',
                     borderColor:
                       theme === 'dark'
-                        ? 'rgba(255, 255, 255, 0.2)'
-                        : 'rgba(0, 0, 0, 0.14)',
+                        ? 'rgba(252, 59, 127, 0.42)'
+                        : 'rgba(0, 50, 168, 0.24)',
                   }}
                 >
                   <div
