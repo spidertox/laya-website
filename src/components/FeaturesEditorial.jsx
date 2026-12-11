@@ -10,6 +10,8 @@ const SANDBOX_SCENES = [
   { id: 'strings', label: 'Deep Strings', src: './bg-vertical-guitar.jpg' },
 ];
 
+import { trackPointerGlare } from '../utils/opticalSpring';
+
 export default function FeaturesEditorial({ theme, onToggleTheme }) {
   const [glassOpacity, setGlassOpacity] = useState(50);
   const [selectedScene, setSelectedScene] = useState(SANDBOX_SCENES[0]);
@@ -107,37 +109,25 @@ export default function FeaturesEditorial({ theme, onToggleTheme }) {
                   />
                 </label>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
                   {SANDBOX_SCENES.map((scene) => (
                     <button
                       key={scene.id}
                       type="button"
-                      className="chip-btn"
+                      className={`og-pill og-pill-compact ${
+                        selectedScene.id === scene.id ? 'og-cobalt' : 'og-smoked'
+                      }`}
                       onClick={() => setSelectedScene(scene)}
-                      style={{
-                        color:
-                          selectedScene.id === scene.id
-                            ? 'var(--btn-primary-fg)'
-                            : 'var(--text-secondary)',
-                        background:
-                          selectedScene.id === scene.id
-                            ? 'var(--btn-primary-bg)'
-                            : 'var(--bg-recessed)',
-                        borderColor: 'var(--glass-rim)',
-                      }}
+                      onPointerMove={trackPointerGlare}
                     >
                       {scene.label}
                     </button>
                   ))}
                   <button
                     type="button"
-                    className="chip-btn"
-                    style={{
-                      color: 'var(--text-primary)',
-                      background: 'var(--bg-recessed)',
-                      borderColor: 'var(--glass-rim)',
-                    }}
+                    className="og-pill og-smoked og-pill-compact"
                     onClick={onToggleTheme}
+                    onPointerMove={trackPointerGlare}
                   >
                     {theme === 'dark' ? 'Paper' : 'Midnight'}
                   </button>

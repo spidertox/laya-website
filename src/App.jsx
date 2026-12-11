@@ -6,6 +6,7 @@ import AppMotiveAndExamples from './components/AppMotiveAndExamples';
 import FeaturesEditorial from './components/FeaturesEditorial';
 import DownloadSection from './components/DownloadSection';
 import ChangelogAndFooter from './components/ChangelogAndFooter';
+import { OpticalGlassDefs } from './components/OpticalButtons';
 import {
   DEFAULT_RELEASE_DATA,
   fetchLatestLayaReleases,
@@ -54,6 +55,7 @@ export default function App() {
 
   return (
     <>
+      <OpticalGlassDefs />
       <RainBackdrop theme={theme} rainEnabled={rainEnabled} />
       <div className="studio-grain" aria-hidden="true" />
       <Navbar

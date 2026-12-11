@@ -9,6 +9,8 @@ import {
   CloudRain,
 } from 'lucide-react';
 import { GITHUB_REPO_URL } from '../data/layaData';
+import { OpticalBubbles } from './OpticalButtons';
+import { trackPointerGlare } from '../utils/opticalSpring';
 
 const NAV_ITEMS = [
   { href: '#motive', label: 'App & Motive' },
@@ -61,39 +63,50 @@ export default function Navbar({
           <div className="nav-actions">
             <button
               type="button"
-              className={`icon-pill-btn ${rainEnabled ? 'rain-active' : ''}`}
+              className={`og-pill og-smoked og-pill-compact icon-pill-btn ${rainEnabled ? 'rain-active' : ''}`}
               onClick={onToggleRain}
+              onPointerMove={trackPointerGlare}
               aria-label={rainEnabled ? 'Turn off rain ambience' : 'Turn on rain ambience'}
               aria-pressed={rainEnabled}
               title={rainEnabled ? 'Rain ambience: On' : 'Rain ambience: Off'}
             >
-              <CloudRain size={16} />
+              <span className="og-rain-dot" aria-hidden="true" />
+              <CloudRain size={15} />
               <span className="theme-label">Rain</span>
             </button>
 
             <button
               type="button"
-              className="icon-pill-btn"
+              className="og-pill og-smoked og-pill-compact icon-pill-btn"
               onClick={onToggleTheme}
+              onPointerMove={trackPointerGlare}
               aria-label={
                 theme === 'dark' ? 'Switch to light studio theme' : 'Switch to dark glass theme'
               }
             >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span className="og-solar-halo" aria-hidden="true">
+                {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+              </span>
               <span className="theme-label">
                 {theme === 'dark' ? 'Paper' : 'Midnight'}
               </span>
             </button>
 
-            <a href="#download" className="btn-primary-pill nav-cta-desktop">
+            <a
+              href="#download"
+              className="og-pill og-emerald og-pill-compact nav-cta-desktop"
+              onPointerMove={trackPointerGlare}
+            >
+              <OpticalBubbles tone="emerald" />
               <ArrowDownToLine size={15} />
               <span>{latestTag || 'v2.0.5'}</span>
             </a>
 
             <button
               type="button"
-              className="icon-pill-btn mobile-menu-btn"
+              className="og-pill og-smoked og-pill-compact icon-pill-btn mobile-menu-btn"
               onClick={() => setSheetOpen(true)}
+              onPointerMove={trackPointerGlare}
               aria-label="Open menu"
               aria-expanded={sheetOpen}
             >

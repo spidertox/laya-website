@@ -1,6 +1,19 @@
 import { useState } from 'react';
-import { ArrowDownToLine, CheckCircle2, Smartphone, ShieldCheck, ExternalLink } from 'lucide-react';
+import {
+  CheckCircle2,
+  ExternalLink,
+  Flame,
+  ShieldCheck,
+  Smartphone,
+} from 'lucide-react';
 import { GITHUB_REPO_URL } from '../data/layaData';
+import {
+  HoldActionButton,
+  LiquidCopyButton,
+  OpticalStepperPill,
+  SlideDownloadButton,
+} from './OpticalButtons';
+import { trackPointerGlare } from '../utils/opticalSpring';
 
 export default function DownloadSection({ releases, isLiveSynced }) {
   const [variant, setVariant] = useState('universal');
@@ -54,35 +67,60 @@ export default function DownloadSection({ releases, isLiveSynced }) {
 
         <div className="download-grid">
           <div className="editorial-card bento-pad">
-            <div>
-              <div className="device-selector" role="tablist" aria-label="Select APK architecture">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={variant === 'universal'}
-                  className={`selector-pill ${variant === 'universal' ? 'active' : ''}`}
-                  onClick={() => setVariant('universal')}
-                >
-                  64-bit Standard
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={variant === 'arm32'}
-                  className={`selector-pill ${variant === 'arm32' ? 'active' : ''}`}
-                  onClick={() => setVariant('arm32')}
-                >
-                  32-bit (arm32)
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={variant === 'nightly'}
-                  className={`selector-pill ${variant === 'nightly' ? 'active' : ''}`}
-                  onClick={() => setVariant('nightly')}
-                >
-                  Nightly Beta
-                </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                }}
+              >
+                <div className="device-selector" role="tablist" aria-label="Select APK architecture">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={variant === 'universal'}
+                    className={`og-pill og-pill-compact ${variant === 'universal' ? 'og-cobalt' : 'og-smoked'}`}
+                    onClick={() => setVariant('universal')}
+                    onPointerMove={trackPointerGlare}
+                  >
+                    64-bit Standard
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={variant === 'arm32'}
+                    className={`og-pill og-pill-compact ${variant === 'arm32' ? 'og-cobalt' : 'og-smoked'}`}
+                    onClick={() => setVariant('arm32')}
+                    onPointerMove={trackPointerGlare}
+                  >
+                    32-bit (arm32)
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={variant === 'nightly'}
+                    className={`og-pill og-pill-compact ${variant === 'nightly' ? 'og-ruby' : 'og-smoked'}`}
+                    onClick={() => setVariant('nightly')}
+                    onPointerMove={trackPointerGlare}
+                  >
+                    Nightly Beta
+                  </button>
+                </div>
+
+                <OpticalStepperPill
+                  items={[
+                    { id: 'universal', stepperLabel: `ARM64 · ${stable.universal.size}` },
+                    { id: 'arm32', stepperLabel: `ARM32 · ${stable.arm32.size}` },
+                    { id: 'nightly', stepperLabel: `Nightly · ${nightly.universal.size}` },
+                  ]}
+                  activeIndex={variant === 'universal' ? 0 : variant === 'arm32' ? 1 : 2}
+                  onChangeIndex={(idx) =>
+                    setVariant(idx === 0 ? 'universal' : idx === 1 ? 'arm32' : 'nightly')
+                  }
+                />
               </div>
             </div>
 
@@ -117,16 +155,29 @@ export default function DownloadSection({ releases, isLiveSynced }) {
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-              <a href={selectedDownload.url} className="btn-primary-pill">
-                <ArrowDownToLine size={17} />
-                <span>Download {selectedDownload.file}</span>
-              </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
+              <SlideDownloadButton
+                href={selectedDownload.url}
+                label={`Slide to Download · ${selectedDownload.size}`}
+                doneLabel={`Downloading · ${selectedDownload.arch}`}
+              />
+              <LiquidCopyButton
+                copyValue={selectedDownload.url}
+                idleLabel="Copy APK URL"
+                chipLabel={selectedDownload.file}
+              />
+              <HoldActionButton
+                idleLabel="Hold for Nightly"
+                doneLabel="Nightly Active"
+                icon={Flame}
+                onComplete={() => setVariant('nightly')}
+              />
               <a
                 href={`${GITHUB_REPO_URL}/releases`}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-secondary-pill"
+                className="og-pill og-smoked"
+                onPointerMove={trackPointerGlare}
               >
                 <span>All GitHub Releases</span>
                 <ExternalLink size={15} />

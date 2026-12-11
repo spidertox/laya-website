@@ -1,6 +1,12 @@
-import { ArrowDownToLine, Github } from 'lucide-react';
+import { ArrowDownToLine, Copy, Download, Github, Sparkles } from 'lucide-react';
 import InteractivePlayerStage from './InteractivePlayerStage';
+import {
+  LiquidCopyButton,
+  OpticalBubbles,
+  ShareBloomButton,
+} from './OpticalButtons';
 import { GITHUB_REPO_URL } from '../data/layaData';
+import { copyToClipboard, trackPointerGlare } from '../utils/opticalSpring';
 
 export default function Hero({ stableRelease }) {
   return (
@@ -35,8 +41,10 @@ export default function Hero({ stableRelease }) {
             <div className="hero-cta-row">
               <a
                 href={stableRelease.universal.url}
-                className="btn-primary-pill"
+                className="og-pill og-emerald"
+                onPointerMove={trackPointerGlare}
               >
+                <OpticalBubbles tone="emerald" />
                 <ArrowDownToLine size={17} />
                 <span>
                   Download App {stableRelease.tag} ({stableRelease.universal.size})
@@ -44,19 +52,42 @@ export default function Hero({ stableRelease }) {
               </a>
               <a
                 href="#motive"
-                className="btn-secondary-pill"
+                className="og-pill og-smoked"
+                onPointerMove={trackPointerGlare}
               >
                 <span>Explore App Motive &amp; Examples</span>
               </a>
-              <a
-                href={GITHUB_REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-secondary-pill"
-              >
-                <Github size={17} />
-                <span>Source</span>
-              </a>
+              <LiquidCopyButton
+                copyValue={GITHUB_REPO_URL}
+                idleLabel="Source"
+                chipLabel="github.com/spidertox/Laya-"
+              />
+              <ShareBloomButton
+                direction="down"
+                satellites={[
+                  {
+                    icon: Github,
+                    label: 'Open GitHub repository',
+                    href: GITHUB_REPO_URL,
+                    external: true,
+                  },
+                  {
+                    icon: Download,
+                    label: 'Jump to APK Downloads',
+                    href: '#download',
+                  },
+                  {
+                    icon: Sparkles,
+                    label: 'Jump to App Motive',
+                    href: '#motive',
+                  },
+                  {
+                    icon: Copy,
+                    label: 'Copy live website URL',
+                    onClick: () => copyToClipboard(window.location.href),
+                  },
+                ]}
+              />
             </div>
 
             <div className="hero-meta-strip">

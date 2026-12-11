@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Play,
   Pause,
+  RotateCcw,
   SkipBack,
   SkipForward,
-  RefreshCw,
   Heart,
   SlidersHorizontal,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import {
   FEED_MOODS,
@@ -16,6 +14,13 @@ import {
   EQ_PRESETS,
   EQ_FREQUENCIES,
 } from '../data/layaData';
+import {
+  AcousticVoiceButton,
+  ElasticVolumeButton,
+  HoldActionButton,
+  LiveSearchOrb,
+} from './OpticalButtons';
+import { trackPointerGlare } from '../utils/opticalSpring';
 
 function formatClock(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -40,6 +45,8 @@ export default function InteractivePlayerStage() {
   const [elapsed, setElapsed] = useState(14);
   const [likedIds, setLikedIds] = useState(() => new Set(['r1', 'fg1']));
   const [soundPreviewOn, setSoundPreviewOn] = useState(false);
+  const [droneVolume, setDroneVolume] = useState(37);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // EQ & Crossfade state
   const [eqBands, setEqBands] = useState(EQ_PRESETS[1].bands);
@@ -47,6 +54,21 @@ export default function InteractivePlayerStage() {
   const [crossfadeSec, setCrossfadeSec] = useState(8);
 
   const audioCtxRef = useRef(null);
+  const masterGainRef = useRef(null);
+
+  const searchMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const all = FEED_MOODS.flatMap((m) => m.tracks);
+    return all.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.artist.toLowerCase().includes(q) ||
+        t.album.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
+  const displayedTracks = searchQuery.trim() ? searchMatches : rotatedTracks;
 
   useEffect(() => {
     if (!isPlaying) return undefined;
@@ -75,8 +97,10 @@ export default function InteractivePlayerStage() {
       const ctx = new AudioCtx();
       audioCtxRef.current = ctx;
       const master = ctx.createGain();
+      masterGainRef.current = master;
+      const targetGain = Math.max(0.001, (droneVolume / 100) * 0.06);
       master.gain.setValueAtTime(0.001, ctx.currentTime);
-      master.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.6);
+      master.gain.exponentialRampToValueAtTime(targetGain, ctx.currentTime + 0.45);
       master.connect(ctx.destination);
 
       const base = currentTrack.bpm > 115 ? 146.83 : 130.81; // D3 / C3
@@ -89,6 +113,7 @@ export default function InteractivePlayerStage() {
       });
 
       return () => {
+        masterGainRef.current = null;
         ctx.close().catch(() => {});
         audioCtxRef.current = null;
       };
@@ -96,6 +121,14 @@ export default function InteractivePlayerStage() {
       return undefined;
     }
   }, [soundPreviewOn, isPlaying, currentTrack.bpm]);
+
+  useEffect(() => {
+    const ctx = audioCtxRef.current;
+    const master = masterGainRef.current;
+    if (!ctx || !master) return;
+    const nextGain = Math.max(0.0008, (droneVolume / 100) * 0.06);
+    master.gain.setTargetAtTime(nextGain, ctx.currentTime, 0.08);
+  }, [droneVolume]);
 
   const handleSelectMood = (nextMoodId) => {
     const m = FEED_MOODS.find((item) => item.id === nextMoodId) || FEED_MOODS[0];
@@ -187,39 +220,47 @@ export default function InteractivePlayerStage() {
           {activeTab === 'moods' && (
             <>
               <div className="mood-chips-rail">
-                <button
-                  type="button"
-                  className="chip-btn refresh-pill"
+                <AcousticVoiceButton
+                  label="New mix"
+                  active={isSpinning || isPlaying}
                   onClick={handleRefreshMix}
-                >
-                  <RefreshCw
-                    size={13}
-                    className={isSpinning ? 'spin-icon' : ''}
-                  />
-                  <span>New mix</span>
-                </button>
+                />
                 {FEED_MOODS.map((m) => (
                   <button
                     key={m.id}
                     type="button"
-                    className={`chip-btn ${moodId === m.id ? 'selected' : ''}`}
-                    onClick={() => handleSelectMood(m.id)}
+                    className={`chip-btn ${moodId === m.id && !searchQuery.trim() ? 'selected' : ''}`}
+                    onClick={() => {
+                      setSearchQuery('');
+                      handleSelectMood(m.id);
+                    }}
                   >
                     {m.label}
                   </button>
                 ))}
               </div>
 
-              <div className="mood-header-row">
+              <div className="mood-header-row" style={{ position: 'relative', zIndex: 4 }}>
                 <div>
-                  <div className="mood-subtitle">For your mood</div>
-                  <h3 className="mood-title">{currentMood.label}</h3>
+                  <div className="mood-subtitle">
+                    {searchQuery.trim() ? 'Live Catalog Search' : 'For your mood'}
+                  </div>
+                  <h3 className="mood-title">
+                    {searchQuery.trim() ? `“${searchQuery}”` : currentMood.label}
+                  </h3>
                 </div>
-                <span className="mood-bpm-tag">{currentMood.bpmRange}</span>
+                <LiveSearchOrb
+                  query={searchQuery}
+                  onQueryChange={setSearchQuery}
+                  matchCount={searchMatches.length}
+                  onSubmitFirst={() => {
+                    if (searchMatches[0]) handlePickTrack(searchMatches[0]);
+                  }}
+                />
               </div>
 
               <div className="track-rows">
-                {rotatedTracks.map((track, idx) => (
+                {displayedTracks.map((track, idx) => (
                   <button
                     key={track.id}
                     type="button"
@@ -245,6 +286,11 @@ export default function InteractivePlayerStage() {
                     <span className="track-bpm-pill">{track.bpm} bpm</span>
                   </button>
                 ))}
+                {displayedTracks.length === 0 && (
+                  <div style={{ fontSize: '0.78rem', opacity: 0.7, padding: '12px 4px' }}>
+                    No tracks matched that query — clear search or pick a mood above.
+                  </div>
+                )}
               </div>
             </>
           )}
@@ -264,30 +310,11 @@ export default function InteractivePlayerStage() {
                     alignItems: 'center',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.68rem',
-                    opacity: 0.85,
+                    opacity: 0.88,
                   }}
                 >
                   <span>{currentTrack.quality}</span>
-                  <button
-                    type="button"
-                    onClick={() => setSoundPreviewOn((v) => !v)}
-                    aria-label="Toggle ambient tanpura drone audio preview"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      background: 'rgba(6, 18, 56, 0.48)',
-                      border: '1px solid rgba(254, 241, 207, 0.28)',
-                      color: '#FEF1CF',
-                      borderRadius: '999px',
-                      padding: '4px 10px',
-                      fontSize: '0.65rem',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {soundPreviewOn ? <Volume2 size={12} /> : <VolumeX size={12} />}
-                    <span>{soundPreviewOn ? 'Drone On' : 'Preview Drone'}</span>
-                  </button>
+                  <span>{currentTrack.bpm} BPM</span>
                 </div>
 
                 <div>
@@ -295,7 +322,7 @@ export default function InteractivePlayerStage() {
                     style={{
                       fontFamily: 'var(--font-serif)',
                       fontStyle: 'italic',
-                      fontSize: '1.55rem',
+                      fontSize: '1.5rem',
                       lineHeight: 1.1,
                     }}
                   >
@@ -303,7 +330,7 @@ export default function InteractivePlayerStage() {
                   </div>
                   <div
                     style={{
-                      fontSize: '0.8rem',
+                      fontSize: '0.78rem',
                       opacity: 0.84,
                       marginTop: '4px',
                     }}
@@ -312,6 +339,32 @@ export default function InteractivePlayerStage() {
                   </div>
                 </div>
                 <div className="player-art-rings" aria-hidden="true" />
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <ElasticVolumeButton
+                  volume={droneVolume}
+                  enabled={soundPreviewOn}
+                  onChangeVolume={(nextVol) => {
+                    setDroneVolume(nextVol);
+                    if (nextVol > 0 && !soundPreviewOn) setSoundPreviewOn(true);
+                    if (nextVol > 0 && !isPlaying) setIsPlaying(true);
+                  }}
+                  onToggleEnabled={() => {
+                    const next = !soundPreviewOn;
+                    setSoundPreviewOn(next);
+                    if (next && !isPlaying) setIsPlaying(true);
+                  }}
+                />
+                <span className="mood-bpm-tag">{currentMood.label}</span>
               </div>
 
               <div>
@@ -335,45 +388,50 @@ export default function InteractivePlayerStage() {
                   type="button"
                   className="ctrl-btn"
                   onClick={() => toggleLike(currentTrack.id)}
+                  onPointerMove={trackPointerGlare}
                   aria-label="Favorite track"
                 >
                   <Heart
-                    size={19}
-                    fill={likedIds.has(currentTrack.id) ? '#FC3B7F' : 'none'}
-                    color={likedIds.has(currentTrack.id) ? '#FC3B7F' : '#FEF1CF'}
+                    size={18}
+                    fill={likedIds.has(currentTrack.id) ? '#e03349' : 'none'}
+                    color={likedIds.has(currentTrack.id) ? '#ff5c72' : '#f4f7fc'}
                   />
                 </button>
                 <button
                   type="button"
                   className="ctrl-btn"
                   onClick={() => handleStepTrack(-1)}
+                  onPointerMove={trackPointerGlare}
                   aria-label="Previous track"
                 >
-                  <SkipBack size={21} />
+                  <SkipBack size={19} />
                 </button>
                 <button
                   type="button"
-                  className="ctrl-btn play-main"
+                  className={`ctrl-btn play-main ${isPlaying ? 'og-emerald og-show-bubbles' : 'og-ruby'}`}
                   onClick={() => setIsPlaying((p) => !p)}
+                  onPointerMove={trackPointerGlare}
                   aria-label={isPlaying ? 'Pause preview' : 'Play preview'}
                 >
-                  {isPlaying ? <Pause size={22} /> : <Play size={22} />}
+                  {isPlaying ? <Pause size={21} /> : <Play size={21} />}
                 </button>
                 <button
                   type="button"
                   className="ctrl-btn"
                   onClick={() => handleStepTrack(1)}
+                  onPointerMove={trackPointerGlare}
                   aria-label="Next track"
                 >
-                  <SkipForward size={21} />
+                  <SkipForward size={19} />
                 </button>
                 <button
                   type="button"
                   className="ctrl-btn"
                   onClick={() => setActiveTab('eq')}
+                  onPointerMove={trackPointerGlare}
                   aria-label="Open Equalizer"
                 >
-                  <SlidersHorizontal size={18} />
+                  <SlidersHorizontal size={17} />
                 </button>
               </div>
             </>
@@ -502,6 +560,18 @@ export default function InteractivePlayerStage() {
                   onChange={(e) => setCrossfadeSec(Number(e.target.value))}
                   className="scrubber-input"
                 />
+                <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
+                  <HoldActionButton
+                    idleLabel="Hold to Reset EQ"
+                    doneLabel="EQ Reset"
+                    icon={RotateCcw}
+                    onComplete={() => {
+                      applyPreset(EQ_PRESETS[1]);
+                      setCrossfadeSec(8);
+                    }}
+                    className="og-pill-compact"
+                  />
+                </div>
               </div>
             </>
           )}
