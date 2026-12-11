@@ -6,6 +6,7 @@ import AppMotiveAndExamples from './components/AppMotiveAndExamples';
 import FeaturesEditorial from './components/FeaturesEditorial';
 import DownloadSection from './components/DownloadSection';
 import ChangelogAndFooter from './components/ChangelogAndFooter';
+import VisitorCounterCorner from './components/VisitorCounterCorner';
 import { OpticalGlassDefs } from './components/OpticalButtons';
 import {
   DEFAULT_RELEASE_DATA,
@@ -72,6 +73,7 @@ export default function App() {
         <DownloadSection releases={releases} isLiveSynced={isLiveSynced} />
         <ChangelogAndFooter theme={theme} />
       </main>
+      <VisitorCounterCorner />
     </>
   );
 }

@@ -73,7 +73,7 @@ export default function ChangelogAndFooter({ theme }) {
           <div className="footer-inner">
             <div>
               <strong style={{ color: 'var(--text-primary)' }}>Laya</strong> — Feel the Rhythm ·
-              GPL-3.0 Open-Source Android Player
+              © 2027 · GPL-3.0 Open-Source Android Player
             </div>
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
               <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">

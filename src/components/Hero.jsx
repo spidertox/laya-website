@@ -23,7 +23,7 @@ export default function Hero({ stableRelease }) {
             <div className="hero-eyebrow">
               <span className="status-dot" aria-hidden="true" />
               <span>
-                Laya Android App · {stableRelease.tag} · Android 8.0+ · GPL-3.0
+                Laya Android App · {stableRelease.tag} · 2027 Edition · Android 8.0+ · GPL-3.0
               </span>
             </div>
 

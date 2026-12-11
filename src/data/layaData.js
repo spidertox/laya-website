@@ -319,7 +319,7 @@ export const RELEASE_CHANGELOG = [
   {
     version: 'v2.0.5',
     tag: 'Latest Stable',
-    date: 'Dec 2026',
+    date: '2027 Edition',
     items: [
       'Mood-based Home Feed Refresh with interactive Mood Mix shelf (Energize, Relax, Feel Good, Workout, Focus, Party, Romance, Sad, Sleep).',
       'Active YouTube mood chip selection now stays intact and refreshes cleanly instead of clearing on pull-to-refresh.',

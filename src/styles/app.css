@@ -1334,7 +1334,7 @@ input {
 
 .site-footer {
   padding-top: 32px;
-  padding-bottom: max(36px, calc(var(--safe-bottom) + 20px));
+  padding-bottom: max(58px, calc(var(--safe-bottom) + 46px));
   border-top: 1px solid var(--glass-rim);
   color: var(--text-tertiary);
   font-size: 0.84rem;
