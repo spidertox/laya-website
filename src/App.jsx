@@ -16,12 +16,12 @@ import {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      const saved = localStorage.getItem('laya_site_theme');
+      const saved = localStorage.getItem('laya_site_theme_v2');
       if (saved === 'light' || saved === 'dark') return saved;
     } catch {
       // Ignore storage access restriction
     }
-    return 'dark';
+    return 'light';
   });
 
   const [rainEnabled, setRainEnabled] = useState(true);
@@ -30,10 +30,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('laya_site_theme', theme);
-    } catch {
-      // Ignore storage write error
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#061238' : '#FEF1CF');
     }
   }, [theme]);
 
@@ -51,7 +50,15 @@ export default function App() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('laya_site_theme_v2', next);
+      } catch {
+        // Ignore storage write error
+      }
+      return next;
+    });
   };
 
   return (
